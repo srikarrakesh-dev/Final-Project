@@ -1,0 +1,106 @@
+
+Project Title: Personal Firewall in Python
+
+A lightweight **personal firewall** built with **Python + Scapy**. It inspects packets, applies rules (allow/drop), logs events and can optionally enforce rules at the system level using **iptables**.  
+Includes both a **CLI** and a **Tkinter GUI** for live monitoring.  
+
+ Features
+- ✅ Rule-based packet filtering:
+  - Allow / Drop actions  
+  - Direction (Inbound / Outbound / Any)  
+  - Protocol (TCP, UDP, ICMP, Any)  
+  - Source/Destination IP (supports CIDR)  
+  - Source/Destination Port (single, range, any)  
+- ✅ JSON ruleset for easy customization  
+- ✅ Detailed logging in JSON format (rotating log file)  
+- ✅ CLI for rule management and firewall control  
+- ✅ GUI (Tkinter) for real-time packet monitoring  
+- ✅ Optional system-level enforcement via **iptables**
+
+
+
+Architecture:
+
+\[Network Packets] → \[Scapy Sniffer] → \[Rule Evaluator] → \[Decision: Allow/Drop] → \[Logger + GUI/iptables]
+
+
+
+
+Installation:
+
+1. Clone the repo
+
+git clone https://github.com/your-username/personal-firewall.git
+cd personal-firewall
+
+
+2. Install dependencies
+
+sudo ./setup.sh
+
+
+This installs:
+
+* Python libraries (`scapy`, `netifaces`)
+* System tools (`tcpdump`, `iptables`, `tkinter`)
+
+
+Usage
+
+Start firewall (CLI)
+
+sudo python3 firewall_cli.py start --iface any --rules rules.json --log logs/firewall.log
+
+
+GUI monitor
+
+sudo python3 firewall_gui.py --iface any --rules rules.json
+
+Rule Management
+
+List rules
+
+python3 firewall_cli.py rules list
+
+
+Add rule (example: block inbound Telnet)
+
+python3 firewall_cli.py rules add --action drop --direction in --protocol tcp --dst-port 23 --log true --desc "Block inbound telnet"
+
+
+Remove rule
+
+python3 firewall_cli.py rules remove --id 1
+
+
+ Clear iptables rules
+
+python3 firewall_cli.py rules clear-iptables
+
+
+
+Testing
+
+* Blocked inbound Telnet traffic (`tcp/23`) → Logged + dropped
+* Allowed normal HTTP/HTTPS traffic
+* Dropped outbound packets to restricted IP ranges
+* GUI displayed live logs successfully
+
+
+
+
+Project Structure
+
+personal-firewall/
+│── firewall_core.py       # Core firewall engine
+│── firewall_cli.py        # CLI interface
+│── firewall_gui.py        # GUI monitor
+│── rules.json             # Sample rules
+│── requirements.txt       # Python dependencies
+│── setup.sh               # Install script
+│── firewall.service       # systemd service (optional)
+│── logs/                  # Log files
+│── docs/
+│    └── ProjectReport.pdf # Final report
+
+
